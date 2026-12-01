@@ -7,82 +7,170 @@
 <title>领鸡蛋</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f5f8ef;color:#354331;font-family:-apple-system,BlinkMacSystemFont,"Arial",sans-serif}
-header{padding:28px 20px;text-align:center;background:#dcebc9}
-header h1{margin:0;font-size:30px;color:#426b38}
-header p{margin:10px 0 0;color:#63775a}
-main{max-width:480px;margin:20px auto;padding:0 16px}
-.card{background:white;border-radius:18px;padding:22px;margin-bottom:16px;box-shadow:0 3px 14px #00000008}
+body{margin:0;background:#f3f8ef;color:#354331;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+header{background:#6cae68;color:white;text-align:center;padding:25px 15px}
+header h1{margin:0;font-size:30px}
+header p{margin:8px 0 0}
+main{max-width:500px;margin:18px auto;padding:0 14px}
+.card{background:white;border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 3px 12px #0000000b}
 h2{font-size:19px;margin:0 0 14px}
-.balance{font-size:38px;font-weight:bold;color:#e4a52c}
-button{width:100%;border:0;border-radius:12px;background:#65964e;color:white;padding:14px;font-size:16px;margin-top:12px}
-button:active{opacity:.8}
-input{width:100%;padding:13px;border:1px solid #dce4d5;border-radius:10px;font-size:16px}
-.chicken{font-size:58px;text-align:center;margin:10px}
+.balance{font-size:38px;font-weight:bold;color:#e49b32;text-align:center}
+.center{text-align:center}
+.hen{font-size:105px;text-align:center;line-height:1.4}
+button{width:100%;border:0;border-radius:12px;padding:14px;background:#68a95f;color:white;font-size:16px;margin-top:10px}
+button.orange{background:#e69b37}
+button.light{background:#eaf3e6;color:#477744}
+button:disabled{background:#aaa}
+input{width:100%;padding:13px;border:1px solid #d5dfd1;border-radius:10px;font-size:16px;margin:7px 0}
 .note{font-size:13px;color:#899184;line-height:1.7}
-footer{text-align:center;color:#9aa393;font-size:12px;padding:20px}
+.price{font-size:25px;color:#df9130;font-weight:bold}
+.product{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.product-icon{font-size:48px}
+footer{text-align:center;color:#999;font-size:12px;padding:20px}
 </style>
 </head>
 <body>
 <header>
-<h1>🐣 领鸡蛋</h1>
-<p>分享快乐，积累惊喜，让生活多一点期待</p>
+<h1>🥚 领鸡蛋</h1>
+<p>分享好生活，积攒新鲜鸡蛋</p>
 </header>
+
 <main>
-<div class="card">
-<h2>🥚 我的虚拟鸡蛋</h2>
-<div class="balance"><span id="eggs">0</span> 枚</div>
-<p class="note">注册体验即可获得10枚虚拟鸡蛋</p>
+<section class="card center">
+<h2>我的虚拟鸡蛋</h2>
+<div class="balance" id="balance">0 枚</div>
+<p class="note" id="welcome">注册后即可获得10枚虚拟鸡蛋</p>
+<input id="nickname" placeholder="请输入您的昵称">
+<button onclick="register()">立即注册，领取10枚鸡蛋</button>
+</section>
+
+<section class="card">
+<h2>🐔 我的下蛋母鸡</h2>
+<div class="hen">🐔</div>
+<p class="center" id="chickenStatus">还没有购买小鸡</p>
+<button class="orange" id="buyButton" onclick="buyChicken()">168元购买小鸡，赠送20枚虚拟鸡蛋</button>
+<button class="light" id="layButton" onclick="layEgg()" disabled>领取今日鸡蛋</button>
+<p class="note">购买小鸡后，每天可领取1枚虚拟鸡蛋，每天限领一次。</p>
+</section>
+
+<section class="card">
+<h2>👥 推荐好友</h2>
+<p>每成功推荐1位好友注册，推荐者获得1枚虚拟鸡蛋。</p>
+<p>每人最多推荐20人，每天最多推荐1人。</p>
+<p id="inviteStatus">已成功推荐：0 / 20 人</p>
+<button class="light" onclick="inviteFriend()">模拟成功推荐一位好友</button>
+<p class="note">当前为体验版，推荐记录仅保存在本设备，尚未接入微信真实分享和注册验证。</p>
+</section>
+
+<section class="card">
+<h2>🎁 鸡蛋兑换</h2>
+<div class="center">
+<p class="price">50枚虚拟鸡蛋</p>
+<p>兑换真实鸡蛋一箱（每箱50枚）</p>
 </div>
-<div class="card">
-<h2>👤 注册体验</h2>
-<input id="username" placeholder="请输入体验昵称">
-<button onclick="register()">立即注册体验</button>
-<p id="message" class="note">这是网页体验版本，不会收取任何费用。</p>
+<button class="orange" onclick="redeem()">兑换一箱50枚真实鸡蛋</button>
+<p class="note">当前仅为兑换流程演示，真实订单、收货地址及发货功能尚未开通。</p>
+</section>
+
+<section class="card">
+<h2>🛒 新鲜鸡蛋销售</h2>
+<div class="product">
+<div>
+<strong>新鲜鸡蛋</strong>
+<p class="note">每箱50枚，规格统一</p>
+<p class="price">销售价格待设置</p>
 </div>
-<div class="card">
-<h2>🐔 我的虚拟小鸡</h2>
-<div class="chicken">🐔</div>
-<p style="text-align:center">每天产出 1 枚虚拟鸡蛋</p>
-<button onclick="collect()">领取今日鸡蛋</button>
+<div class="product-icon">🥚</div>
 </div>
-<div class="card">
-<h2>🎁 鸡蛋兑换规则</h2>
-<p>累计获得50枚虚拟鸡蛋，可申请兑换50枚真实鸡蛋。</p>
-<p class="note">当前为功能体验页面，真实兑换、订单、支付和发货功能尚未开通。</p>
-</div>
+<button onclick="alert('鸡蛋销售功能正在准备中，敬请期待！')">查看并购买鸡蛋</button>
+<p class="note">本窗口用于展示真实鸡蛋商品。正式上线前需要设置售价、库存、支付和配送服务。</p>
+</section>
+
+<section class="card">
+<h2>📋 活动规则</h2>
+<p class="note">
+1. 新用户注册获得10枚虚拟鸡蛋。<br>
+2. 每成功推荐一位新用户，推荐者获得1枚虚拟鸡蛋。<br>
+3. 每人最多推荐20人，每天最多推荐1人。<br>
+4. 168元购买一只虚拟小鸡，赠送20枚虚拟鸡蛋。<br>
+5. 购买小鸡后，每天产出1枚虚拟鸡蛋。<br>
+6. 累积50枚虚拟鸡蛋，可兑换一箱50枚真实鸡蛋。<br>
+</p>
+</section>
 </main>
-<footer>领鸡蛋 · 美好生活从一枚鸡蛋开始</footer>
+
+<footer>领鸡蛋 · 分享快乐 · 新鲜生活</footer>
+
 <script>
-let eggs = Number(localStorage.getItem("lingjidan_eggs") || 0);
-let registered = localStorage.getItem("lingjidan_registered") === "yes";
-let collected = localStorage.getItem("lingjidan_collected") || "";
-function update(){
-document.getElementById("eggs").textContent=eggs;
+const KEY="lingjidan_demo_v2";
+let data=JSON.parse(localStorage.getItem(KEY)||"null");
+
+function today(){
+ return new Date().toLocaleDateString("en-CA");
+}
+function save(){
+ localStorage.setItem(KEY,JSON.stringify(data));
+ render();
 }
 function register(){
-let name=document.getElementById("username").value.trim();
-if(!name){alert("请先输入体验昵称");return;}
-if(registered){alert("你已经注册体验过了");return;}
-eggs+=10;
-registered=true;
-localStorage.setItem("lingjidan_eggs",eggs);
-localStorage.setItem("lingjidan_registered","yes");
-document.getElementById("message").textContent="欢迎你，"+name+"！已获得10枚虚拟鸡蛋。";
-update();
+ if(data){alert("您已经注册过了");return}
+ const name=document.getElementById("nickname").value.trim();
+ if(!name){alert("请先输入昵称");return}
+ data={name:name,eggs:10,chicken:false,referrals:0,lastInvite:"",lastLay:"",redeems:0};
+ save();
+ alert("注册成功！已获得10枚虚拟鸡蛋");
 }
-function collect(){
-if(!registered){alert("请先注册体验");return;}
-let today=new Date().toDateString();
-if(collected===today){alert("今天已经领取过了");return;}
-eggs+=1;
-collected=today;
-localStorage.setItem("lingjidan_eggs",eggs);
-localStorage.setItem("lingjidan_collected",collected);
-update();
-alert("领取成功，获得1枚虚拟鸡蛋！");
+function buyChicken(){
+ if(!data){alert("请先注册");return}
+ if(data.chicken){alert("您已经购买过小鸡");return}
+ if(!confirm("确认以168元购买小鸡吗？本页面目前只演示购买流程，不会真实扣款。"))return;
+ data.chicken=true;
+ data.eggs+=20;
+ save();
+ alert("体验购买成功！赠送20枚虚拟鸡蛋");
 }
-update();
+function layEgg(){
+ if(!data||!data.chicken){alert("请先购买小鸡");return}
+ if(data.lastLay===today()){alert("今天已经领取过了，明天再来吧");return}
+ data.eggs++;
+ data.lastLay=today();
+ save();
+ alert("领取成功！获得1枚虚拟鸡蛋");
+}
+function inviteFriend(){
+ if(!data){alert("请先注册");return}
+ if(data.referrals>=20){alert("推荐人数已达到20人上限");return}
+ if(data.lastInvite===today()){alert("今天已经推荐过了，请明天再来");return}
+ if(!confirm("模拟一位新好友成功注册？体验版不会真实邀请好友。"))return;
+ data.referrals++;
+ data.eggs++;
+ data.lastInvite=today();
+ save();
+ alert("模拟推荐成功！获得1枚虚拟鸡蛋");
+}
+function redeem(){
+ if(!data){alert("请先注册");return}
+ if(data.eggs<50){alert("虚拟鸡蛋不足50枚，暂时不能兑换");return}
+ if(!confirm("确认扣除50枚虚拟鸡蛋，兑换一箱50枚真实鸡蛋？当前仅为体验演示。"))return;
+ data.eggs-=50;
+ data.redeems++;
+ save();
+ alert("兑换演示成功！正式版上线后将接入收货地址和订单发货。");
+}
+function render(){
+ if(!data)return;
+ document.getElementById("balance").textContent=data.eggs+" 枚";
+ document.getElementById("welcome").textContent="欢迎您，"+data.name;
+ document.getElementById("nickname").style.display="none";
+ document.querySelector("button[onclick='register()']").style.display="none";
+ document.getElementById("chickenStatus").textContent=data.chicken?"已拥有下蛋母鸡 🐔":"还没有购买小鸡";
+ document.getElementById("buyButton").disabled=data.chicken;
+ document.getElementById("buyButton").textContent=data.chicken?"已购买小鸡":"168元购买小鸡，赠送20枚虚拟鸡蛋";
+ document.getElementById("layButton").disabled=!data.chicken||data.lastLay===today();
+ document.getElementById("layButton").textContent=data.lastLay===today()?"今日已领取":"领取今日鸡蛋";
+ document.getElementById("inviteStatus").textContent="已成功推荐："+data.referrals+" / 20 人";
+}
+render();
 </script>
 </body>
 </html>
