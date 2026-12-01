@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>领鸡蛋</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f8ef;color:#354331;font-family:-apple-system,BlinkMacSystemFont,"Arial",sans-serif}
+header{padding:28px 20px;text-align:center;background:#dcebc9}
+header h1{margin:0;font-size:30px;color:#426b38}
+header p{margin:10px 0 0;color:#63775a}
+main{max-width:480px;margin:20px auto;padding:0 16px}
+.card{background:white;border-radius:18px;padding:22px;margin-bottom:16px;box-shadow:0 3px 14px #00000008}
+h2{font-size:19px;margin:0 0 14px}
+.balance{font-size:38px;font-weight:bold;color:#e4a52c}
+button{width:100%;border:0;border-radius:12px;background:#65964e;color:white;padding:14px;font-size:16px;margin-top:12px}
+button:active{opacity:.8}
+input{width:100%;padding:13px;border:1px solid #dce4d5;border-radius:10px;font-size:16px}
+.chicken{font-size:58px;text-align:center;margin:10px}
+.note{font-size:13px;color:#899184;line-height:1.7}
+footer{text-align:center;color:#9aa393;font-size:12px;padding:20px}
+</style>
+</head>
+<body>
+<header>
+<h1>🐣 领鸡蛋</h1>
+<p>分享快乐，积累惊喜，让生活多一点期待</p>
+</header>
+<main>
+<div class="card">
+<h2>🥚 我的虚拟鸡蛋</h2>
+<div class="balance"><span id="eggs">0</span> 枚</div>
+<p class="note">注册体验即可获得10枚虚拟鸡蛋</p>
+</div>
+<div class="card">
+<h2>👤 注册体验</h2>
+<input id="username" placeholder="请输入体验昵称">
+<button onclick="register()">立即注册体验</button>
+<p id="message" class="note">这是网页体验版本，不会收取任何费用。</p>
+</div>
+<div class="card">
+<h2>🐔 我的虚拟小鸡</h2>
+<div class="chicken">🐔</div>
+<p style="text-align:center">每天产出 1 枚虚拟鸡蛋</p>
+<button onclick="collect()">领取今日鸡蛋</button>
+</div>
+<div class="card">
+<h2>🎁 鸡蛋兑换规则</h2>
+<p>累计获得50枚虚拟鸡蛋，可申请兑换50枚真实鸡蛋。</p>
+<p class="note">当前为功能体验页面，真实兑换、订单、支付和发货功能尚未开通。</p>
+</div>
+</main>
+<footer>领鸡蛋 · 美好生活从一枚鸡蛋开始</footer>
+<script>
+let eggs = Number(localStorage.getItem("lingjidan_eggs") || 0);
+let registered = localStorage.getItem("lingjidan_registered") === "yes";
+let collected = localStorage.getItem("lingjidan_collected") || "";
+function update(){
+document.getElementById("eggs").textContent=eggs;
+}
+function register(){
+let name=document.getElementById("username").value.trim();
+if(!name){alert("请先输入体验昵称");return;}
+if(registered){alert("你已经注册体验过了");return;}
+eggs+=10;
+registered=true;
+localStorage.setItem("lingjidan_eggs",eggs);
+localStorage.setItem("lingjidan_registered","yes");
+document.getElementById("message").textContent="欢迎你，"+name+"！已获得10枚虚拟鸡蛋。";
+update();
+}
+function collect(){
+if(!registered){alert("请先注册体验");return;}
+let today=new Date().toDateString();
+if(collected===today){alert("今天已经领取过了");return;}
+eggs+=1;
+collected=today;
+localStorage.setItem("lingjidan_eggs",eggs);
+localStorage.setItem("lingjidan_collected",collected);
+update();
+alert("领取成功，获得1枚虚拟鸡蛋！");
+}
+update();
+</script>
+</body>
+</html>
